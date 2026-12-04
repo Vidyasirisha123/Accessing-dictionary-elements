@@ -1,0 +1,54 @@
+
+def fact(n):
+    fact = 1
+    for i in range(1, n+1):
+        fact *= i
+    return fact
+
+def ncr(n, r):
+    return fact(n) // (fact(r) * fact(n-r))
+
+def sumL():
+    L = [20, 30, 40, 50]
+    s = 0
+    for i in L:
+        s += i
+    print("Sum of list elements:", s)
+
+def square():
+    L = [20, 30, 40, 50]
+    for i in L:
+        print(i*i)
+
+while True:
+    print("1. FACTORIAL")
+    print("2. NCR")
+    print("3. SUM OF LIST ELEMENTS")
+    print("4. SQUARE OF LIST ELEMENTS")
+    print("5. EXIT")
+
+    ch = int(input("Enter choice: "))
+
+    if ch == 1:
+        n = int(input("Enter number: "))
+        print("Factorial of", n, "is:", fact(n))
+
+    elif ch == 2:
+        n = int(input("Enter n: "))
+        r = int(input("Enter r: "))
+        if n >= 0 and r >= 0 and r <= n:
+            print("NCR is:", ncr(n, r))
+        else:
+            print("Invalid values")
+
+    elif ch == 3:
+        sumL()
+
+    elif ch == 4:
+        square()
+
+    elif ch == 5:
+        print("Thank you")
+        break
+
+   
