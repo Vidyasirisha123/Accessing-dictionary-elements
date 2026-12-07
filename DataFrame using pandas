@@ -1,0 +1,5 @@
+import pandas as p
+df=p.DataFrame()
+l1=[[11,'aa',1111],[22,'bbb',2222]]
+d=p.DataFrame(l1)
+print(d)
