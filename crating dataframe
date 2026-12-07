@@ -1,0 +1,8 @@
+import pandas as p
+d1 ={
+  "rno":[33,34,45,56,34],
+  "name":["siri","vidya","priya","devi","geeta"],
+  "cou":["mca","mba","b.com","bba","bca"]
+}
+dd=p.DataFrame(d1)
+print(dd)
