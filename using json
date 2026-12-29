@@ -1,0 +1,27 @@
+import json
+
+class student:
+    def __init__(self,roll_no,name,marks):
+        self.roll_no=roll_no
+        self.name=name
+        self.marks=marks
+
+    def to_dict(self):
+        return {
+            "roll_no":self.roll_no,
+            "name":self.name,
+            "marks":self.marks
+            }
+    @classmethod
+    def from_dict(cls,data):
+        return cls(data["roll_no"],data["name"],data["marks"])
+
+s1=student(102,"Rahul",91)
+with open("student.json","w")as file:
+    json.dump(s1.to_dict(),file,indent=4)
+with open("student.json","r")as file:
+    data=json.load(file)
+s2=student.from_dict(data)
+print(s2.name,s2.marks)
+
+
