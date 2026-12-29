@@ -1,0 +1,26 @@
+import pickle
+
+class Student:
+    def __init__(self,roll_no,name,marks):
+        self.roll_no=roll_no
+        self.name=name
+        self.marks=marks
+
+
+    def display(self):
+        print("Roll no:",self.roll_no)
+        print("name:",self.name)
+        print("marks:",self.marks)
+
+s1=Student(101,"Ananya",88)
+with open("student.dat","wb")as file:
+    pickle.dump(s1,file)
+
+print("object saved successfully")
+
+with open("student.dat","rb")as file:
+    s2=pickle.load(file)
+print("object loaded successfully")
+s2.display()
+        
+
